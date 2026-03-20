@@ -1,0 +1,11 @@
+Error at line 5: Bogus label name '1badlabel'
+Error at line 12: Duplicate label 'validlabel' defined.
+Error at line 6: Missing operand
+Error at line 7: Unknown mnemonic 'fakeinstr'
+Error at line 10: Extra on end of line
+Error at line 13: Undefined label 'nowhere'
+Error at line 15: Operand 999999999 overflows 24 bits!
+Warning at line 9: Label 'validlabel' was defined but never used.
+Warning: No HALT instruction found in the program.
+
+Assembly failed with 7 error(s).

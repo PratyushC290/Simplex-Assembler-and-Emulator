@@ -1,0 +1,4 @@
+Warning at line 2: Label 'label' was defined but never used.
+Warning: No HALT instruction found in the program.
+
+Assembly successful.

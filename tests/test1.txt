@@ -1,0 +1,4 @@
+
+--- TIME LIMIT EXCEEDED ---
+Fatal error: Maximum instruction limit (10000000) reached. Infinite loop detected!
+10000000 instructions executed

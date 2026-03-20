@@ -1,0 +1,64 @@
+CS2206: Mini Project - PROJECT CLAIMS
+
+Name: Pratyush Chandra
+Roll Number: 2401CS31
+
+Declaration of Authorship: I hereby declare that the code submitted is my own work.
+
+1. GENERAL POINTS & COMPILATION
+- Strict Compilation: Both asm.c and emu.c compile flawlessly without a single error or warning using the strictest pedantic flags: gcc -std=c89 -pedantic -W -Wall -Wpointer-arith -Wwrite-strings -Wstrict-prototypes
+- Consistent and sensible formatting with sensible program structure. Uses sensible variable, function & type names with explanatory comments.
+
+2. THE ASSEMBLER
+- Architecture: Uses a SINGLE process/routine for both passes. A for loop runs pass 1 to build the symbol table, then rewinds the file pointer (rewind()) to execute pass 2 for machine code generation within the same logical block.
+- ISA Table: Implements a structured instrTable containing instruction names, opcodes, and expected operand types (OP_NONE, OP_VALUE, OP_OFFSET).
+- SET Instruction: Implements and demonstrates the SET pseudo-instruction.
+- Advanced Listing File: Produces a .lst file that maps the Program Counter (PC), the 32-bit machine code, and the original assembly line. It handles labels defined on empty lines.
+- Advanced Error Diagnosis:
+    * Generates a dedicated .log file.
+    * Tracks and reports the exact line number of errors in the source file.
+    * Detects duplicate labels and undefined labels.
+    * Detects bogus labels (from the alphanumeric rule, must start with a letter).
+    * Warns the user about labels that are defined but never used.
+    * Detects missing operands, invalid numeric formats and 24-bit overflows.
+    * Warns if the assembly file is missing a HALT instruction.
+- Safe File I/O: The assembler verifies the input file exists before opening output streams, preventing the creation of empty garbage files if a typo is made in the terminal.
+
+3. THE EMULATOR
+- Execution & Loading: Successfully loads the .obj binary via fread and executes the SIMPLEX instruction set perfectly.
+- Memory Dumps: Produces formatted memory dumps using the `-before` and -after command-line flags.
+- Errant Program Detection (Hardware Faults):
+    * Out of Bounds: Aborts if the PC exceeds memory limits (0 to 65535).
+    * Segmentation Faults: Aborts if ldl, stl, ldnl or stnl attempt to access a negative memory address.
+    * Invalid Opcode: Aborts safely if an unknown instruction is decoded.
+    * Infinite Loop Protection (Extra Feature): Automatically terminates execution if a program exceeds 10,000,000 instructions, preventing system freezes caused by missing HALT commands or bad loops.
+- Implements -trace, -read and -write flags. To prevent terminal spam, all trace outputs and memory dumps are cleanly routed to a generated <filename>.txt file while the terminal remains silent and clean.
+
+Note on Memory Dumps (-before / -after): 
+While this emulator fulfills the requirement to produce memory dumps, the output has been optimized for developer experience:
+1. Sparse Dumping: Only non-zero memory addresses are printed. This filters out the 64KB of empty memory space, allowing the user to immediately see the actual state of the variables.
+2. File Routing: To prevent terminal buffer overflow during long executions (like viewing the trace and memory dumps of a 47,000-instruction program), all dump outputs are routed to a generated <filename>.txt file. This allows for easy text searching and permanent state recording.
+
+4. BUBBLE SORT & TEST CASES
+- bubble.asm: Successfully assembles and works perfectly. Sorts a 5-element array in ascending order using proper pointer dereferencing (`ldnl`).
+- Additional Test Cases Provided:
+    1. bubble.asm                        : Sorts a 5-element array in ascending order using proper pointer dereferencing and swapping logic.
+    2. customTest1_fib.asm               : Iteratively calculates the Nth (7th) Fibonacci number.
+    3. customTest2_arrayMax.asm          : Iterates through an array to find the maximum value.
+    4. customTest3_arraySum.asm          : Calculates the total sum of all elements in an array.
+    5. customTest4_error.asm             : A dedicated failure test to demonstrate error handling.
+
+4. HOW TO COMPILE AND RUN
+Compile the Assembler:
+gcc -std=c89 -pedantic -W -Wall -Wpointer-arith -Wwrite-strings -Wstrict-prototypes asm.c -o asm
+
+Compile the Emulator:
+gcc -std=c89 -pedantic -W -Wall -Wpointer-arith -Wwrite-strings -Wstrict-prototypes emu.c -o emu
+
+Run the Assembler:
+./asm <filename>.asm
+(This generates <filename>.obj, <filename>.lst, and <filename>.log)
+
+Run the Emulator:
+./emu -trace -read -write -before -after <filename>.obj
+(This executes the binary and saves all requested ogs cleanly to <filename>.txt)

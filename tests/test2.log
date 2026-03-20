@@ -1,0 +1,14 @@
+Error at line 4: Duplicate label 'label' defined.
+Error at line 10: Bogus label name '0def'
+Error at line 5: Undefined label 'nonesuch'
+Error at line 6: Invalid numeric operand format '08ge'
+Error at line 7: Missing operand
+Error at line 8: Extra on end of line
+Error at line 9: Invalid numeric operand format '5,'
+Error at line 9: Extra on end of line
+Error at line 11: Unknown mnemonic 'fibble'
+Error at line 12: Unknown mnemonic '0def'
+Warning at line 3: Label 'label' was defined but never used.
+Warning: No HALT instruction found in the program.
+
+Assembly failed with 10 error(s).

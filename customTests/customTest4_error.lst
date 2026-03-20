@@ -1,0 +1,7 @@
+00000000          1badlabel:              ; ERROR: Bogus label name (starts with a number)
+00000000 00000000         ldc             ; ERROR: Missing operand
+00000001          validlabel:
+00000001 00000006         add 5           ; ERROR: Extra garbage at the end of the line (add takes no operands)
+00000002          validlabel:             ; ERROR: Duplicate label defined
+00000002 FFFFFD11         br nowhere      ; ERROR: Undefined label
+00000003 9AC9FF00         ldc 999999999   ; ERROR: Operand overflows 24 bits
