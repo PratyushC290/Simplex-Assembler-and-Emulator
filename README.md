@@ -40,5 +40,5 @@ When executed, the assembler automatically generates three artifacts for any giv
 ### 1. Compiling the Tools
 Since the code strictly adheres to ANSI C standards, it can be compiled using standard `gcc` flags:
 ```bash
-gcc -std=c89 -pedantic -o assembler assembler.c
-gcc -std=c89 -pedantic -o emulator emulator.c
+gcc -std=c89 -pedantic -o asm asm.c
+gcc -std=c89 -pedantic -o emu emu.c
